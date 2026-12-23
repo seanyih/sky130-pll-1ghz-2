@@ -1,0 +1,4 @@
+run/.warned
+run/.lock
+run/.scan.json
+__pycache__/
