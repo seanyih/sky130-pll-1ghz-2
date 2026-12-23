@@ -172,29 +172,30 @@ X163 sp u3 vdd vdd sky130_fd_pr__pfet_01v8 w=24 l=0.15 nf=4
 X164 cp iref sp vdd sky130_fd_pr__pfet_01v8_lvt w=15 l=0.35 nf=2
 X165 sn d2 vss vss sky130_fd_pr__nfet_01v8 w=12 l=0.15 nf=2
 X166 cp nb sn vss sky130_fd_pr__nfet_01v8 w=5.25 l=0.45 nf=1
-X167 sp u3 vss vss sky130_fd_pr__nfet_01v8 w=0.95 l=0.15 nf=1
-X168 sn d2 vdd vdd sky130_fd_pr__pfet_01v8 w=2.09 l=0.15 nf=1
+X167 sp u2 pre vdd sky130_fd_pr__pfet_01v8_lvt w=3.6 l=0.35 nf=1
+X168 pre vss sky130_fd_pr__cap_mim_m3_1 w=21.213 l=21.213
+X169 sn d2 vdd vdd sky130_fd_pr__pfet_01v8 w=2.09 l=0.15 nf=1
 * Blank the charge pump during phase comparison; match both ends with dummy switches
-X169 sd0 ref vss vss sky130_fd_pr__nfet_01v8 w=0.42 l=0.15 nf=1
-X170 sd0 ref vdd vdd sky130_fd_pr__pfet_01v8 w=0.84 l=0.15 nf=1
-X171 sd0 vss sky130_fd_pr__cap_mim_m3_1 w=5.6569 l=5.6569
-X172 sd1 sd0 vss vss sky130_fd_pr__nfet_01v8 w=0.6 l=0.15 nf=1
-X173 sd1 sd0 vdd vdd sky130_fd_pr__pfet_01v8 w=1.2 l=0.15 nf=1
-X174 sd1 vss sky130_fd_pr__cap_mim_m3_1 w=5.6569 l=5.6569
-X175 sd2 sd1 vss vss sky130_fd_pr__nfet_01v8 w=1 l=0.15 nf=1
-X176 sd2 sd1 vdd vdd sky130_fd_pr__pfet_01v8 w=2 l=0.15 nf=1
-X177 sdb ref ysdb vss sky130_fd_pr__nfet_01v8 w=1.8 l=0.15 nf=1
-X178 ysdb sd2 vss vss sky130_fd_pr__nfet_01v8 w=1.8 l=0.15 nf=1
-X179 sdb ref vdd vdd sky130_fd_pr__pfet_01v8 w=2.34 l=0.15 nf=1
-X180 sdb sd2 vdd vdd sky130_fd_pr__pfet_01v8 w=2.34 l=0.15 nf=1
-X181 sd sdb vss vss sky130_fd_pr__nfet_01v8 w=1.5 l=0.15 nf=1
-X182 sd sdb vdd vdd sky130_fd_pr__pfet_01v8 w=3 l=0.15 nf=1
-X183 cp vss sky130_fd_pr__cap_mim_m3_1 w=14.142 l=14.142
-X184 cp sd vc vc sky130_fd_pr__pfet_01v8_lvt w=1.6 l=0.35
-X185 cp sdb cp vc sky130_fd_pr__pfet_01v8_lvt w=0.78 l=0.35
-X186 vc sdb vc vc sky130_fd_pr__pfet_01v8_lvt w=0.78 l=0.35
+X170 sd0 ref vss vss sky130_fd_pr__nfet_01v8 w=0.42 l=0.15 nf=1
+X171 sd0 ref vdd vdd sky130_fd_pr__pfet_01v8 w=0.84 l=0.15 nf=1
+X172 sd0 vss sky130_fd_pr__cap_mim_m3_1 w=5.6569 l=5.6569
+X173 sd1 sd0 vss vss sky130_fd_pr__nfet_01v8 w=0.6 l=0.15 nf=1
+X174 sd1 sd0 vdd vdd sky130_fd_pr__pfet_01v8 w=1.2 l=0.15 nf=1
+X175 sd1 vss sky130_fd_pr__cap_mim_m3_1 w=5.6569 l=5.6569
+X176 sd2 sd1 vss vss sky130_fd_pr__nfet_01v8 w=1 l=0.15 nf=1
+X177 sd2 sd1 vdd vdd sky130_fd_pr__pfet_01v8 w=2 l=0.15 nf=1
+X178 sdb ref ysdb vss sky130_fd_pr__nfet_01v8 w=1.8 l=0.15 nf=1
+X179 ysdb sd2 vss vss sky130_fd_pr__nfet_01v8 w=1.8 l=0.15 nf=1
+X180 sdb ref vdd vdd sky130_fd_pr__pfet_01v8 w=2.34 l=0.15 nf=1
+X181 sdb sd2 vdd vdd sky130_fd_pr__pfet_01v8 w=2.34 l=0.15 nf=1
+X182 sd sdb vss vss sky130_fd_pr__nfet_01v8 w=1.5 l=0.15 nf=1
+X183 sd sdb vdd vdd sky130_fd_pr__pfet_01v8 w=3 l=0.15 nf=1
+X184 cp vss sky130_fd_pr__cap_mim_m3_1 w=14.142 l=14.142
+X185 cp sd vc vc sky130_fd_pr__pfet_01v8_lvt w=1.6 l=0.35
+X186 cp sdb cp vc sky130_fd_pr__pfet_01v8_lvt w=0.78 l=0.35
+X187 vc sdb vc vc sky130_fd_pr__pfet_01v8_lvt w=0.78 l=0.35
 * Lead-lag loop filter
-X187 vi vss sky130_fd_pr__cap_mim_m3_1 w=92.195 l=92.195
-X188 vi vc vss sky130_fd_pr__res_high_po_0p35 l=2.1673
-X189 vc vss sky130_fd_pr__cap_mim_m3_1 w=30 l=30
+X188 vi vss sky130_fd_pr__cap_mim_m3_1 w=92.195 l=92.195
+X189 vi vc vss sky130_fd_pr__res_high_po_0p35 l=2.1673
+X190 vc vss sky130_fd_pr__cap_mim_m3_1 w=30 l=30
 .ends pll

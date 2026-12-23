@@ -130,7 +130,8 @@ def cp(c,sw=24,pm=15,nm=5.25,pre=1.0,boost=6,clamp=.95):
  c.n('cp','nb','sn',nm,.45)
  # Reset floating source nodes to cut off residual subthreshold currents
  if clamp:
-    c.n('sp','u3','vss',clamp)
+    c.mos('pl','sp','u2','pre',3.6,.35)
+    c.cap('pre',900)
     c.p('sn','d2','vdd',clamp*2.2)
 def sampler(c,ws=1.6,comp=.4875,delay=64,cpff=400):
  c.put('* Blank the charge pump during phase comparison; match both ends with dummy switches')
