@@ -4,3 +4,8 @@ e4 P4 dt 2.5 ps, start 200.0 ns, 683095 samples
 90 MHz tr 32.31  tf 26.907  wander 0.0046667  lock 200  iref 1.0481  TIE 0.20764  period 0.20764  dutyDev 7.778  mW 8.2289  bad 0  hi 1.7128  lo -0.037763
 e5 P5 dt 2.5 ps, start 200.0 ns, 681975 samples
 90 MHz tr 30.656  tf 27.443  wander 0.0044443  lock 177.78  iref 1.2731  TIE 0.13672  period 0.13157  dutyDev 3.552  mW 10.547  bad 0  hi 1.8943  lo -0.034138
+e1 P1 dt 2.5 ps, start 200.0 ns, 1284602 samples
+85 MHz tr 37.739  tf 31.27  wander 0.0064714  lock 235.29  iref 1.2052  TIE 0.22763  period 0.21822  dutyDev 0.023957  mW 10.3  bad 0  hi 1.8828  lo -0.032852
+115 MHz tr 37.739  tf 31.268  wander 0.0056523  lock 182.61  iref 1.2051  TIE 0.21374  period 0.20417  dutyDev 1.6731  mW 13.405  bad 0  hi 1.883  lo -0.032949
+e3 P3 dt 2.5 ps, start 200.0 ns, 682334 samples
+110 MHz tr 49.995  tf 39.39  wander 0.0045459  lock 181.82  iref 1.1007  TIE 0.32313  period 0.19205  dutyDev 0.76063  mW 13.509  bad 0  hi 1.8895  lo -0.042298
