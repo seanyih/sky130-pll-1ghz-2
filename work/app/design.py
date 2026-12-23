@@ -109,7 +109,7 @@ def startup(c):
  for a in ['vc','vi']:
     c.p(a,'en','pre',6,.15,2)
     c.n(a,'por','pre',3)
-def cp(c,sw=18,pm=12,nm=4.5,pre=1.15,boost=6,clamp=.72):
+def cp(c,sw=24,pm=15,nm=5.25,pre=1.0,boost=6,clamp=.95):
  c.put('* Mirrored currents and startup replica')
  for o in ['iref','nb']:
     c.mos('pl',o,'iref','vdd',16,.35,4)
@@ -145,7 +145,7 @@ def sampler(c,ws=1.6,comp=.4875,delay=64,cpff=400):
  c.x('cp sd vc vc',f'sky130_fd_pr__pfet_01v8_lvt w={ws:g} l=0.35')
  for a in ['cp','vc']:
     c.x(f'{a} sdb {a} vc',f'sky130_fd_pr__pfet_01v8_lvt w={ws*comp:g} l=0.35')
-def filt(c,ci=22000,cf=1800,res=2.2):
+def filt(c,ci=17000,cf=1800,res=3.15):
  c.put('* Lead-lag loop filter')
  c.cap('vi',ci)
  c.res('vi','vc',res)

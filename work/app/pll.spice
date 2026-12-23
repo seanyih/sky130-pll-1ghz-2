@@ -150,7 +150,7 @@ X142 iref iref vdd vdd sky130_fd_pr__pfet_01v8_lvt w=16 l=0.35 nf=4
 X143 nb iref vdd vdd sky130_fd_pr__pfet_01v8_lvt w=16 l=0.35 nf=4
 X144 nb nb vss vss sky130_fd_pr__nfet_01v8 w=6 l=0.45 nf=2
 X145 pre iref vdd vdd sky130_fd_pr__pfet_01v8_lvt w=96 l=0.35 nf=24
-X146 pre pre vss vss sky130_fd_pr__nfet_01v8 w=6.9 l=0.15 nf=6
+X146 pre pre vss vss sky130_fd_pr__nfet_01v8 w=6 l=0.15 nf=6
 X147 iref vss sky130_fd_pr__cap_mim_m3_1 w=15.811 l=15.811
 X148 nb vss sky130_fd_pr__cap_mim_m3_1 w=15.811 l=15.811
 * Source-switched charge pump
@@ -168,12 +168,12 @@ X159 d1 dn vdd vdd sky130_fd_pr__pfet_01v8 w=2.08 l=0.15 nf=1
 X160 d1 en vdd vdd sky130_fd_pr__pfet_01v8 w=2.08 l=0.15 nf=1
 X161 d2 d1 vss vss sky130_fd_pr__nfet_01v8 w=3 l=0.15 nf=1
 X162 d2 d1 vdd vdd sky130_fd_pr__pfet_01v8 w=6 l=0.15 nf=1
-X163 sp u3 vdd vdd sky130_fd_pr__pfet_01v8 w=18 l=0.15 nf=4
-X164 cp iref sp vdd sky130_fd_pr__pfet_01v8_lvt w=12 l=0.35 nf=2
-X165 sn d2 vss vss sky130_fd_pr__nfet_01v8 w=9 l=0.15 nf=2
-X166 cp nb sn vss sky130_fd_pr__nfet_01v8 w=4.5 l=0.45 nf=1
-X167 sp u3 vss vss sky130_fd_pr__nfet_01v8 w=0.72 l=0.15 nf=1
-X168 sn d2 vdd vdd sky130_fd_pr__pfet_01v8 w=1.584 l=0.15 nf=1
+X163 sp u3 vdd vdd sky130_fd_pr__pfet_01v8 w=24 l=0.15 nf=4
+X164 cp iref sp vdd sky130_fd_pr__pfet_01v8_lvt w=15 l=0.35 nf=2
+X165 sn d2 vss vss sky130_fd_pr__nfet_01v8 w=12 l=0.15 nf=2
+X166 cp nb sn vss sky130_fd_pr__nfet_01v8 w=5.25 l=0.45 nf=1
+X167 sp u3 vss vss sky130_fd_pr__nfet_01v8 w=0.95 l=0.15 nf=1
+X168 sn d2 vdd vdd sky130_fd_pr__pfet_01v8 w=2.09 l=0.15 nf=1
 * Blank the charge pump during phase comparison; match both ends with dummy switches
 X169 sd0 ref vss vss sky130_fd_pr__nfet_01v8 w=0.42 l=0.15 nf=1
 X170 sd0 ref vdd vdd sky130_fd_pr__pfet_01v8 w=0.84 l=0.15 nf=1
@@ -194,7 +194,7 @@ X184 cp sd vc vc sky130_fd_pr__pfet_01v8_lvt w=1.6 l=0.35
 X185 cp sdb cp vc sky130_fd_pr__pfet_01v8_lvt w=0.78 l=0.35
 X186 vc sdb vc vc sky130_fd_pr__pfet_01v8_lvt w=0.78 l=0.35
 * Lead-lag loop filter
-X187 vi vss sky130_fd_pr__cap_mim_m3_1 w=104.88 l=104.88
-X188 vi vc vss sky130_fd_pr__res_high_po_0p35 l=1.3129
+X187 vi vss sky130_fd_pr__cap_mim_m3_1 w=92.195 l=92.195
+X188 vi vc vss sky130_fd_pr__res_high_po_0p35 l=2.1673
 X189 vc vss sky130_fd_pr__cap_mim_m3_1 w=30 l=30
 .ends pll
