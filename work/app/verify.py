@@ -30,7 +30,7 @@ def verify(name,statement):
         limits[4]=-limits[4]
         limits.extend([0,-d.vdd*.98,d.vdd*.02])
         vals=[seg.t_rise*1e12,seg.t_fall*1e12,seg.wander_pp*1e12,seg.lock_time*1e9 if seg.lock_time is not None else float('inf'),-seg.iref_min,seg.tie_pp*1e12,seg.per_dev*1e12,max(50-100*seg.duty_min,100*seg.duty_max-50),seg.power*1e3,seg.n_edges_bad,-seg.swing_hi,seg.swing_lo]
-        print('%g MHz'%f,'  '.join(f'{k} {abs(a):.5g}'+('' if a<=b+1e-8 else f' FAIL({abs(b):g})') for k,a,b in zip(['tr','tf','wander','lock','iref','TIE','period','dutyDev','mW','bad','hi','lo'],vals,limits)))
+        print('%g MHz'%f,'  '.join(f'{k} {(-a if k in ("iref","hi") else a):.5g}'+('' if a<=b+1e-8 else f' FAIL({(-b if k in ("iref","hi") else b):g})') for k,a,b in zip(['tr','tf','wander','lock','iref','TIE','period','dutyDev','mW','bad','hi','lo'],vals,limits)))
         ok&=all(a<=b+1e-8 for a,b in zip(vals,limits))
     return ok
 if __name__=='__main__':
