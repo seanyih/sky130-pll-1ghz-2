@@ -1,0 +1,148 @@
+"""All dimensions are in microns. Generate a parameter-free PDK subcircuit."""
+class Circuit:
+ def __init__(self):
+    self.lines=[]
+    self.idx=0
+ def put(self,s):
+    self.lines.append(s)
+ def x(self,pins,model):
+    self.idx+=1
+    self.put(f'X{self.idx} {pins} {model}')
+ def mos(self,k,d,g,s,w,l=.15,nf=1):
+    b='vdd' if k.startswith('p') else 'vss'
+    model=k[0]+'fet_01v8'+('_lvt' if k.endswith('l') else '')
+    self.x(f'{d} {g} {s} {b}',f'sky130_fd_pr__{model} w={w:g} l={l:g} nf={nf}')
+ def n(self,d,g,s,w=.6,l=.15,nf=1):
+    self.mos('n',d,g,s,w,l,nf)
+ def p(self,d,g,s,w=1.2,l=.15,nf=1):
+    self.mos('p',d,g,s,w,l,nf)
+ def inv(self,i,o,w=.6,r=2,nf=1):
+    self.n(o,i,'vss',w,nf=nf)
+    self.p(o,i,'vdd',w*r,nf=nf)
+ def cap(self,a,ff,b='vss'):
+    u=(ff*.5)**.5
+    self.x(a+' '+b,f'sky130_fd_pr__cap_mim_m3_1 w={u:.5g} l={u:.5g}')
+ def res(self,a,b,k):
+    self.x(a+' '+b+' vss',f'sky130_fd_pr__res_high_po_0p35 l={(k-.74)/1.112:.5g}')
+ def net(self):
+    return '\n'.join(self.lines)+'\n'
+def vco(c,n=.65,r=2.4,g=1.2,s=3,wn=1.2,rp=2.1,cl=0):
+ c.put('* Replica biased ring')
+ c.n('bp','vc','vss',n*4)
+ c.p('bp','bp','vdd',n*r*4)
+ for j in range(s):
+    i=f'v{(j-1)%s}'
+    o=f'v{j}'
+    c.n('sn'+o,'vc','vss',n)
+    c.p('sp'+o,'bp','vdd',n*r)
+    c.n(o,i,'sn'+o,g)
+    c.p(o,i,'sp'+o,g*1.8)
+    if cl: c.cap(o,cl)
+ c.inv('v0','b0',wn,rp)
+def buf(c,scale=1,rat=2.5):
+ c.put('* Fanout taper')
+ for i,(w,nf) in enumerate([(4,2),(14,5),(48,16),(165,50)]):
+    c.inv(f'b{i}',f'b{i+1}' if i<3 else 'out',w*scale,rat,nf)
+def nand(c,a,b,o,w=.85,r=1.3):
+ c.n(o,a,'y'+o,w)
+ c.n('y'+o,b,'vss',w)
+ c.p(o,a,'vdd',r*w)
+ c.p(o,b,'vdd',r*w)
+def nor(c,a,b,o,w=.55,r=3.4):
+ c.p(o,a,'y'+o,r*w)
+ c.p('y'+o,b,'vdd',r*w)
+ c.n(o,a,'vss',w)
+ c.n(o,b,'vss',w)
+def tspc(c,clk,d,qn,w=.65):
+ # single-phase positive edge, inverted output
+ u='u'+qn
+ b='b'+qn
+ c.p('p'+qn,d,'vdd',2.5*w)
+ c.p(u,clk,'p'+qn,2.5*w)
+ c.n(u,d,'vss',w)
+ c.p(b,clk,'vdd',2*w)
+ c.n(b,clk,'g'+qn,1.8*w)
+ c.n('g'+qn,u,'vss',1.8*w)
+ c.p(qn,b,'vdd',2.0*w)
+ c.n(qn,b,'h'+qn,1.25*w)
+ c.n('h'+qn,clk,'vss',1.25*w)
+def divider(c):
+ c.put('* /2 toggle followed by /5 shift counter')
+ c.inv('out','ob',.65)
+ c.inv('ob','ck',2.3)
+ tspc(c,'ck','t','t',1)
+ c.inv('t','tn',1.3)
+ c.inv('tn','ck2',3.8)
+ tspc(c,'ck2','d0','q0n')
+ tspc(c,'ck2','q0','q1n')
+ tspc(c,'ck2','q1','q2n')
+ c.inv('q0n','q0')
+ c.inv('q1n','q1')
+ c.inv('q2n','fb')
+ nor(c,'q1','fb','d0')
+def bias(c,pw=32,nw=1):
+ c.put('* IREF current mirrors')
+ c.p('iref','iref','vdd',pw,.45,8)
+ c.p('bn','iref','vdd',pw,.45,8)
+ c.n('bn','bn','vss',nw)
+def detector(c):
+ c.put('* Static NAND phase-frequency detector, shared delayed reset')
+ for clk,q in [('ref','up'),('fb','dn')]:
+    nand(c,q+'a',q+'b',q+'d')
+    nand(c,clk,q+'d',q+'a')
+    nand(c,clk,q+'a',q+'s')
+    nand(c,q+'s',q+'b',q)
+    nand(c,'rstb',q,q+'b')
+ nand(c,'up','dn','readyb')
+ c.inv('readyb','r1')
+ c.inv('r1','rstb',1.1)
+def startup(c):
+ c.put('* Start in tracking mode. First reference sets the enable latch.')
+ c.inv('en','por',.48,2)
+ c.inv('por','en',.85,1.5)
+ c.n('por','ref','vss',4)
+ c.cap('en',36)
+ c.cap('por',8,'vdd')
+ # TG: precharge both terminals of filter R to replica gate voltage
+ for a in ['vc','vi']:
+    c.p(a,'en','pre',6,.15,2)
+    c.n(a,'por','pre',3)
+def cp(c,sw=16,pm=10,nm=3.75,pre=1.2):
+ c.put('* Mirrored currents and startup replica')
+ for o in ['iref','nb','pre']:
+    c.mos('pl',o,'iref','vdd',16,.35,4)
+ c.n('nb','nb','vss',6,.45,2)
+ c.n('pre','pre','vss',pre)
+ c.cap('iref',500)
+ c.cap('nb',500)
+ c.put('* Source-switched charge pump')
+ nand(c,'up','en','u1',1.6)
+ c.inv('u1','u2',1.8)
+ c.inv('u2','u3',4)
+ nand(c,'dn','en','d1',1.6)
+ c.inv('d1','d2',3)
+ c.p('sp','u3','vdd',sw,.15,4)
+ c.mos('pl','vc','iref','sp',pm,.35,2)
+ c.n('sn','d2','vss',sw*.5,.15,2)
+ c.n('vc','nb','sn',nm,.45)
+def filt(c,ci=22000,cf=2200,res=2.1):
+ c.put('* Lead-lag loop filter')
+ c.cap('vi',ci)
+ c.res('vi','vc',res)
+ c.cap('vc',cf)
+def make(osc={},drv={'scale':1.4,'rat':2.21},pump={},loop={}):
+ c=Circuit()
+ c.put('.subckt pll vdd vss iref ref out')
+ vco(c,**osc)
+ buf(c,**drv)
+ divider(c)
+ detector(c)
+ startup(c)
+ cp(c,**pump)
+ filt(c,**loop)
+ c.put('.ends pll')
+ return c.net()
+if __name__=='__main__':
+ import sys
+ from pathlib import Path
+ Path('pll.spice').write_text(make(**(eval(sys.argv[1]) if len(sys.argv)>1 else {})))
