@@ -109,7 +109,7 @@ def startup(c):
  for a in ['vc','vi']:
     c.p(a,'en','pre',6,.15,2)
     c.n(a,'por','pre',3)
-def cp(c,sw=18,pm=12,nm=4.5,pre=1.3,boost=5):
+def cp(c,sw=18,pm=12,nm=4.5,pre=1.15,boost=6,clamp=.72):
  c.put('* Mirrored currents and startup replica')
  for o in ['iref','nb']:
     c.mos('pl',o,'iref','vdd',16,.35,4)
@@ -128,7 +128,11 @@ def cp(c,sw=18,pm=12,nm=4.5,pre=1.3,boost=5):
  c.mos('pl','cp','iref','sp',pm,.35,2)
  c.n('sn','d2','vss',sw*.5,.15,2)
  c.n('cp','nb','sn',nm,.45)
-def sampler(c,ws=1.6,comp=.5,delay=36,cpff=400):
+ # Reset floating source nodes to cut off residual subthreshold currents
+ if clamp:
+    c.n('sp','u3','vss',clamp)
+    c.p('sn','d2','vdd',clamp*2.2)
+def sampler(c,ws=1.6,comp=.4875,delay=64,cpff=400):
  c.put('* Blank the charge pump during phase comparison; match both ends with dummy switches')
  c.inv('ref','sd0',.42)
  c.cap('sd0',delay)
