@@ -165,6 +165,6 @@ def make(osc={},drv={'scale':1.4,'rat':2.21},pump={},loop={},sample={}):
  c.put('.ends pll')
  return c.net()
 if __name__=='__main__':
- import sys
+ import sys,ast
  from pathlib import Path
- Path('pll.spice').write_text(make(**(eval(sys.argv[1]) if len(sys.argv)>1 else {})))
+ Path('pll.spice').write_text(make(**(ast.literal_eval(sys.argv[1]) if len(sys.argv)>1 else {})))

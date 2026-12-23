@@ -1,9 +1,10 @@
+import ast
 from bench import *
 from design import *
 p=int(sys.argv[1])
 v=points[p][2]
-cfg=eval(sys.argv[2]) if len(sys.argv)>2 else {}
-bufcfg=eval(sys.argv[3]) if len(sys.argv)>3 else {}
+cfg=ast.literal_eval(sys.argv[2]) if len(sys.argv)>2 else {}
+bufcfg=ast.literal_eval(sys.argv[3]) if len(sys.argv)>3 else {}
 c=Circuit()
 vco(c,**cfg)
 buf(c,**bufcfg)

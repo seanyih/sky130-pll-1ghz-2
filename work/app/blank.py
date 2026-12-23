@@ -23,7 +23,7 @@ def test(p,um=1.6):
         cases.append((level,comp))
         nt+=1
  src+='Egate gate 0 sd 0 1\nEgateb gateb 0 sdb 0 1\n'
- res=np.loadtxt(base/("blank"+str(p))/"w.txt").T
+ res=run('blank'+str(p),p,c.net(),src,5,' '.join(fields),dt=3.1)
  t,sd,sdb,*ii=res
  print(p,'blank window',np.round(t[(sd>vdd/2)&(t>1e-9)][[0,-1]]*1e9-1,3))
  for (level,comp),i in zip(cases,ii):

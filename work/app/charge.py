@@ -6,7 +6,7 @@ def trial(p,cfg,vc,offset,dt=2.5):
  c=Circuit()
  detector(c)
  cp(c,**cfg)
- src='Iref iref 0 100u\nVfix vc 0 '+str(vc)+'\nVen en 0 '+str(v)
+ src='Iref iref 0 100u\nVfix cp 0 '+str(vc)+'\nVen en 0 '+str(v)
  for k in ['ref','fb']:
     src+=f'\nV{k} {k} 0 pwl(0 0'
     for j,off in enumerate(offset):

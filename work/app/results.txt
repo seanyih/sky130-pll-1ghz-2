@@ -2,3 +2,5 @@ e2 P2 dt 2.5 ps, start 200.0 ns, 682214 samples
 100 MHz tr 59.964  tf 48.872  wander 1.0824e-08  lock 270  iref 1.038  TIE 0.51012  period 0.31169  dutyDev 0.28624  mW 10.394  bad 0  hi 1.6966  lo -0.032756
 e4 P4 dt 2.5 ps, start 200.0 ns, 683095 samples
 90 MHz tr 32.31  tf 26.907  wander 0.0046667  lock 200  iref 1.0481  TIE 0.20764  period 0.20764  dutyDev 7.778  mW 8.2289  bad 0  hi 1.7128  lo -0.037763
+e5 P5 dt 2.5 ps, start 200.0 ns, 681975 samples
+90 MHz tr 30.656  tf 27.443  wander 0.0044443  lock 177.78  iref 1.2731  TIE 0.13672  period 0.13157  dutyDev 3.552  mW 10.547  bad 0  hi 1.8943  lo -0.034138
