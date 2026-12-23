@@ -1,7 +1,7 @@
 """Run the supplied stimulus with optional block-debug shortcuts, write incremental binary waves."""
 from bench import *
 import argparse,json
-def simulate(name,p,f,step=2.5,stop=None,ramp=100,start=200,quick=False,dut='pll.spice',probes='vc vi en fb up dn pre nb sp sn u3 d2 bp v0',opts='',binary='ngspice'):
+def simulate(name,p,f,step=2.5,stop=None,ramp=100,start=200,quick=False,dut='pll.spice',probes='vc vi en fb up dn pre nb sp sn u3 d2 bp v0 cp sd',opts='',binary='ngspice42'):
     c,temp,v=points[p]
     wd=base/name
     wd.mkdir(exist_ok=True)
@@ -27,6 +27,6 @@ if __name__=='__main__':
  ap=argparse.ArgumentParser()
  for k,typ in [('name',str),('p',int)]:ap.add_argument(k,type=typ)
  ap.add_argument('f',type=float,nargs='+')
- for k,v in dict(step=2.5,stop=0.,ramp=100.,start=200.,opts='',dut='pll.spice',binary='ngspice').items(): ap.add_argument('--'+k,type=type(v),default=v)
+ for k,v in dict(step=2.5,stop=0.,ramp=100.,start=200.,opts='',dut='pll.spice',binary='ngspice42').items(): ap.add_argument('--'+k,type=type(v),default=v)
  ap.add_argument('--quick',action='store_true')
  simulate(**vars(ap.parse_args()))

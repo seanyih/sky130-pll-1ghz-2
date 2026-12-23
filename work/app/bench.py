@@ -51,7 +51,7 @@ quit
     (wd/'run.cir').write_text(s)
     t=time.time()
     with open(wd/'log','w') as f:
-        rc=subprocess.call(['ngspice','-b','run.cir'],cwd=wd,stdout=f,stderr=f)
+        rc=subprocess.call(['ngspice42','-b','run.cir'],cwd=wd,stdout=f,stderr=f)
     if rc or 'aborted' in (wd/'log').read_text():
         print((wd/'log').read_text()[-900:])
         raise RuntimeError(name)

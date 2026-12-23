@@ -95,7 +95,9 @@ def detector(c):
     nand(c,'rstb',q,q+'b')
  nand(c,'up','dn','readyb')
  c.inv('readyb','r1')
- c.inv('r1','rstb',1.1)
+ c.inv('r1','r2')
+ c.inv('r2','r3')
+ c.inv('r3','rstb',1.1)
 def startup(c):
  c.put('* Start in tracking mode. First reference sets the enable latch.')
  c.inv('en','por',.48,2)
@@ -107,12 +109,13 @@ def startup(c):
  for a in ['vc','vi']:
     c.p(a,'en','pre',6,.15,2)
     c.n(a,'por','pre',3)
-def cp(c,sw=16,pm=10,nm=3.75,pre=1.2):
+def cp(c,sw=18,pm=12,nm=4.5,pre=1.3,boost=5):
  c.put('* Mirrored currents and startup replica')
- for o in ['iref','nb','pre']:
+ for o in ['iref','nb']:
     c.mos('pl',o,'iref','vdd',16,.35,4)
  c.n('nb','nb','vss',6,.45,2)
- c.n('pre','pre','vss',pre)
+ c.mos('pl','pre','iref','vdd',16*boost,.35,4*boost)
+ c.n('pre','pre','vss',pre*boost,.15,boost)
  c.cap('iref',500)
  c.cap('nb',500)
  c.put('* Source-switched charge pump')
@@ -122,15 +125,28 @@ def cp(c,sw=16,pm=10,nm=3.75,pre=1.2):
  nand(c,'dn','en','d1',1.6)
  c.inv('d1','d2',3)
  c.p('sp','u3','vdd',sw,.15,4)
- c.mos('pl','vc','iref','sp',pm,.35,2)
+ c.mos('pl','cp','iref','sp',pm,.35,2)
  c.n('sn','d2','vss',sw*.5,.15,2)
- c.n('vc','nb','sn',nm,.45)
-def filt(c,ci=22000,cf=2200,res=2.1):
+ c.n('cp','nb','sn',nm,.45)
+def sampler(c,ws=1.6,comp=.5,delay=36,cpff=400):
+ c.put('* Blank the charge pump during phase comparison; match both ends with dummy switches')
+ c.inv('ref','sd0',.42)
+ c.cap('sd0',delay)
+ c.inv('sd0','sd1',.6)
+ c.cap('sd1',delay)
+ c.inv('sd1','sd2',1)
+ nand(c,'ref','sd2','sdb',1.8)
+ c.inv('sdb','sd',1.5)
+ c.cap('cp',cpff)
+ c.x('cp sd vc vc',f'sky130_fd_pr__pfet_01v8_lvt w={ws:g} l=0.35')
+ for a in ['cp','vc']:
+    c.x(f'{a} sdb {a} vc',f'sky130_fd_pr__pfet_01v8_lvt w={ws*comp:g} l=0.35')
+def filt(c,ci=22000,cf=1800,res=2.2):
  c.put('* Lead-lag loop filter')
  c.cap('vi',ci)
  c.res('vi','vc',res)
  c.cap('vc',cf)
-def make(osc={},drv={'scale':1.4,'rat':2.21},pump={},loop={}):
+def make(osc={},drv={'scale':1.4,'rat':2.21},pump={},loop={},sample={}):
  c=Circuit()
  c.put('.subckt pll vdd vss iref ref out')
  vco(c,**osc)
@@ -139,6 +155,7 @@ def make(osc={},drv={'scale':1.4,'rat':2.21},pump={},loop={}):
  detector(c)
  startup(c)
  cp(c,**pump)
+ sampler(c,**sample)
  filt(c,**loop)
  c.put('.ends pll')
  return c.net()
