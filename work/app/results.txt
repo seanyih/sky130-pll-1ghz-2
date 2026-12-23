@@ -1,33 +1,45 @@
-e2 P2 dt 2.5 ps, start 200.0 ns, 682214 samples
-100 MHz tr 59.964  tf 48.872  wander 1.0824e-08  lock 270  iref 1.038  TIE 0.51012  period 0.31169  dutyDev 0.28624  mW 10.394  bad 0  hi 1.6966  lo -0.032756
-e4 P4 dt 2.5 ps, start 200.0 ns, 683095 samples
-90 MHz tr 32.31  tf 26.907  wander 0.0046667  lock 200  iref 1.0481  TIE 0.20764  period 0.20764  dutyDev 7.778  mW 8.2289  bad 0  hi 1.7128  lo -0.037763
-e5 P5 dt 2.5 ps, start 200.0 ns, 681975 samples
-90 MHz tr 30.656  tf 27.443  wander 0.0044443  lock 177.78  iref 1.2731  TIE 0.13672  period 0.13157  dutyDev 3.552  mW 10.547  bad 0  hi 1.8943  lo -0.034138
+sha256 88166d77be466fe09403fabc1c3b18f55fe0ac5c70abb44dab92d34cee236b7d
+devices 190 area 14081.190999999999
 e1 P1 dt 2.5 ps, start 200.0 ns, 1284602 samples
 85 MHz tr 37.739  tf 31.27  wander 0.0064714  lock 235.29  iref 1.2052  TIE 0.22763  period 0.21822  dutyDev 0.023957  mW 10.3  bad 0  hi 1.8828  lo -0.032852
 115 MHz tr 37.739  tf 31.268  wander 0.0056523  lock 182.61  iref 1.2051  TIE 0.21374  period 0.20417  dutyDev 1.6731  mW 13.405  bad 0  hi 1.883  lo -0.032949
-e3 P3 dt 2.5 ps, start 200.0 ns, 682334 samples
-110 MHz tr 49.995  tf 39.39  wander 0.0045459  lock 181.82  iref 1.1007  TIE 0.32313  period 0.19205  dutyDev 0.76063  mW 13.509  bad 0  hi 1.8895  lo -0.042298
 rev P1 dt 2.5 ps, start 200.0 ns, 1284602 samples
 115 MHz tr 37.739  tf 31.268  wander 0.005653  lock 130.43  iref 1.2051  TIE 0.21374  period 0.20417  dutyDev 1.6731  mW 13.405  bad 0  hi 1.883  lo -0.032949
 85 MHz tr 37.739  tf 31.27  wander 0.0064703  lock 211.76  iref 1.2052  TIE 0.22763  period 0.21822  dutyDev 0.023957  mW 10.3  bad 0  hi 1.8828  lo -0.032852
-hi5 P5 dt 2.5 ps, start 200.0 ns, 682335 samples
-110 MHz tr 30.649  tf 27.453  wander 0.0045455  lock 109.09  iref 1.2731  TIE 0.12801  period 0.11892  dutyDev 1.8645  mW 12.547  bad 0  hi 1.8945  lo -0.034231
-hi4 P4 dt 2.5 ps, start 200.0 ns, 683700 samples
-110 MHz tr 32.308  tf 26.903  wander 0.0024546  lock 200  iref 1.0481  TIE 0.12543  period 0.11724  dutyDev 8.2869  mW 9.7698  bad 0  hi 1.7127  lo -0.037921
-lo2 P2 dt 2.5 ps, start 200.0 ns, 681974 samples
-90 MHz tr 59.994  tf 48.872  wander 0.0044447  lock 200  iref 1.0381  TIE 0.42355  period 0.23286  dutyDev 1.4141  mW 9.466  bad 0  hi 1.6965  lo -0.032766
-lo3 P3 dt 2.5 ps, start 200.0 ns, 681974 samples
-90 MHz tr 49.996  tf 39.389  wander 0.004445  lock 188.89  iref 1.1008  TIE 0.49176  period 0.47493  dutyDev 2.3682  mW 11.299  bad 0  hi 1.8894  lo -0.042323
-fsnear P5 dt 2.5 ps, start 200.0 ns, 683492 samples
-91.135 MHz tr 30.656  tf 27.451  wander 0.0066452  lock 175.56  iref 1.2731  TIE 0.12868  period 0.12206  dutyDev 3.4483  mW 10.667  bad 0  hi 1.8944  lo -0.034109
 repeat P1 dt 2.5 ps, start 200.0 ns, 1284042 samples
 97.331 MHz tr 37.731  tf 31.27  wander 0.0080496  lock 154.11  iref 1.2051  TIE 0.25692  period 0.24777  dutyDev 0.75671  mW 11.575  bad 0  hi 1.8834  lo -0.033015
 97.331 MHz tr 37.731  tf 31.27  wander 0.0090251  lock 0  iref 1.2051  TIE 0.25765  period 0.24777  dutyDev 0.75671  mW 11.575  bad 0  hi 1.8834  lo -0.033015
+small P1 dt 2.5 ps, start 200.0 ns, 1282910 samples
+108.221 MHz tr 37.738  tf 31.27  wander 0.0047263  lock 129.36  iref 1.2051  TIE 0.24374  period 0.23443  dutyDev 1.3415  mW 12.703  bad 0  hi 1.8829  lo -0.032918
+94.669 MHz tr 37.739  tf 31.268  wander 0.0020002  lock 158.45  iref 1.2052  TIE 0.19838  period 0.1963  dutyDev 0.60564  mW 11.299  bad 0  hi 1.883  lo -0.032895
+public P1 unmodified test
+103.7 MHz tr 37.739  tf 31.27  wander 0.0085154  lock 144.65  iref 1.2051  TIE 0.27416  period 0.26484  dutyDev 1.1098  mW 12.232  bad 0  hi 1.8829  lo -0.032862
+lo2 P2 dt 2.5 ps, start 200.0 ns, 681974 samples
+90 MHz tr 59.994  tf 48.872  wander 0.0044447  lock 200  iref 1.0381  TIE 0.42355  period 0.23286  dutyDev 1.4141  mW 9.466  bad 0  hi 1.6965  lo -0.032766
 hotmid P2 dt 2.5 ps, start 200.0 ns, 681182 samples
 96.17 MHz tr 59.995  tf 48.863  wander 0.0056828  lock 239.16  iref 1.038  TIE 0.36599  period 0.23684  dutyDev 0.71482  mW 10.042  bad 0  hi 1.6964  lo -0.032778
-ffmid P4 dt 2.5 ps, start 200.0 ns, 685201 samples
-98.3719 MHz tr 32.308  tf 26.899  wander 0.0024803  lock 193.14  iref 1.0481  TIE 0.17746  period 0.17036  dutyDev 8.0107  mW 8.8697  bad 0  hi 1.7129  lo -0.037838
+hotnear P2 dt 2.5 ps, start 200.0 ns, 684020 samples
+99.6931 MHz tr 59.994  tf 48.873  wander 0.0074616  lock 260.8  iref 1.038  TIE 0.49949  period 0.31152  dutyDev 0.3205  mW 10.363  bad 0  hi 1.6965  lo -0.032756
+e2 P2 dt 2.5 ps, start 200.0 ns, 682214 samples
+100 MHz tr 59.964  tf 48.872  wander 1.0824e-08  lock 270  iref 1.038  TIE 0.51012  period 0.31169  dutyDev 0.28624  mW 10.394  bad 0  hi 1.6966  lo -0.032756
+lo3 P3 dt 2.5 ps, start 200.0 ns, 681974 samples
+90 MHz tr 49.996  tf 39.389  wander 0.004445  lock 188.89  iref 1.1008  TIE 0.49176  period 0.47493  dutyDev 2.3682  mW 11.299  bad 0  hi 1.8894  lo -0.042323
 ssmid P3 dt 2.5 ps, start 200.0 ns, 683272 samples
 99.137 MHz tr 49.991  tf 39.389  wander 0.003812  lock 171.48  iref 1.1008  TIE 0.47679  period 0.24652  dutyDev 1.6297  mW 12.313  bad 0  hi 1.8895  lo -0.042259
+e3 P3 dt 2.5 ps, start 200.0 ns, 682334 samples
+110 MHz tr 49.995  tf 39.39  wander 0.0045459  lock 181.82  iref 1.1007  TIE 0.32313  period 0.19205  dutyDev 0.76063  mW 13.509  bad 0  hi 1.8895  lo -0.042298
+e4 P4 dt 2.5 ps, start 200.0 ns, 683095 samples
+90 MHz tr 32.31  tf 26.907  wander 0.0046667  lock 200  iref 1.0481  TIE 0.20764  period 0.20764  dutyDev 7.778  mW 8.2289  bad 0  hi 1.7128  lo -0.037763
+ffmid P4 dt 2.5 ps, start 200.0 ns, 685201 samples
+98.3719 MHz tr 32.308  tf 26.899  wander 0.0024803  lock 193.14  iref 1.0481  TIE 0.17746  period 0.17036  dutyDev 8.0107  mW 8.8697  bad 0  hi 1.7129  lo -0.037838
+hi4 P4 dt 2.5 ps, start 200.0 ns, 683700 samples
+110 MHz tr 32.308  tf 26.903  wander 0.0024546  lock 200  iref 1.0481  TIE 0.12543  period 0.11724  dutyDev 8.2869  mW 9.7698  bad 0  hi 1.7127  lo -0.037921
+e5 P5 dt 2.5 ps, start 200.0 ns, 681975 samples
+90 MHz tr 30.656  tf 27.443  wander 0.0044443  lock 177.78  iref 1.2731  TIE 0.13672  period 0.13157  dutyDev 3.552  mW 10.547  bad 0  hi 1.8943  lo -0.034138
+fsnear P5 dt 2.5 ps, start 200.0 ns, 683492 samples
+91.135 MHz tr 30.656  tf 27.451  wander 0.0066452  lock 175.56  iref 1.2731  TIE 0.12868  period 0.12206  dutyDev 3.4483  mW 10.667  bad 0  hi 1.8944  lo -0.034109
+fsmid P5 dt 2.5 ps, start 200.0 ns, 683508 samples
+100.47327 MHz tr 30.655  tf 27.423  wander 0.0077882  lock 129.39  iref 1.2731  TIE 0.1678  period 0.15757  dutyDev 2.6323  mW 11.601  bad 0  hi 1.8944  lo -0.034318
+hi5 P5 dt 2.5 ps, start 200.0 ns, 682335 samples
+110 MHz tr 30.649  tf 27.453  wander 0.0045455  lock 109.09  iref 1.2731  TIE 0.12801  period 0.11892  dutyDev 1.8645  mW 12.547  bad 0  hi 1.8945  lo -0.034231
+19 decks 23 segments passed
